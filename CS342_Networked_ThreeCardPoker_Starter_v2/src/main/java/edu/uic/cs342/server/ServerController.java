@@ -13,18 +13,44 @@ public class ServerController {
     @FXML private Label clientCountLabel;
     @FXML private ListView<String> clientsList;
     @FXML private TextArea activityArea;
+    private PokerServer server;
 
     @FXML
     private void handleStartServer() {
         // TODO: Validate the port and start the TCP server on a background thread.
-        statusLabel.setText("TODO: start server");
+        if(server!=null){
+            statusLabel.setText("Server is already running");
+            return;
+        }
+
+        int port = Integer.parseInt(portField.getText());
+        if(port < 1 || port > 65535) {
+            statusLabel.setText("Invalid port");
+            return;
+        }
+        server = new PokerServer(port, this::log,this::showClients);
+        Thread t = new Thread(server::start);
+        t.setDaemon(true);
+        t.start();
+        statusLabel.setText("Server running on port " + port);
         log("Server start requested.");
     }
 
     @FXML
     private void handleStopServer() {
         // TODO: Stop accepting connections and close connected client sockets.
-        statusLabel.setText("TODO: stop server");
+        if(server==null){
+            statusLabel.setText("Server is already stopped");
+            return;
+        }
+        try {
+            server.stop();
+            server = null;
+            statusLabel.setText("Stopped server");
+
+        }catch(Exception e) {
+            e.printStackTrace();
+        }
         log("Server stop requested.");
     }
 
