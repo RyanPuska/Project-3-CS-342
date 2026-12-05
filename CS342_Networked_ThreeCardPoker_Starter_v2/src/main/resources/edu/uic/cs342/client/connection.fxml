@@ -2,7 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="edu.uic.cs342.client.ClientController"
+      fx:controller="edu.uic.cs342.client.ConnectionController"
       alignment="CENTER" spacing="14" styleClass="screen">
   <Label text="Three Card Poker" styleClass="title"/>
   <Label text="Connect to a game server" styleClass="subtitle"/>
