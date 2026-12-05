@@ -20,7 +20,7 @@ public class ClientApp extends Application {
         Parent root = FXMLLoader.load(
             ClientApp.class.getResource("/edu/uic/cs342/client/" + resource)
         );
-        Scene scene = new Scene(root, 760, 540);
+        Scene scene = new Scene(root, 1000, 700);
         scene.getStylesheets().add(
             ClientApp.class.getResource("/edu/uic/cs342/client/client.css").toExternalForm()
         );

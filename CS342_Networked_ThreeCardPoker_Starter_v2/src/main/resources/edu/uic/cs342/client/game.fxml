@@ -1,20 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="edu.uic.cs342.client.ClientController"
-      alignment="CENTER" spacing="16" styleClass="screen">
-  <Label text="Three Card Poker — Game" styleClass="title"/>
-  <Label text="Connection status and current game state"/>
-  <HBox alignment="CENTER" spacing="12">
-    <Label text="Ante:"/><TextField promptText="5–25" prefWidth="90"/>
-    <Label text="Pair Plus:"/><TextField promptText="Optional" prefWidth="100"/>
-  </HBox>
-  <Label text="Player cards will be displayed here"/>
-  <HBox spacing="12">
-    <Button text="Play" onAction="#handlePlay"/>
-    <Button text="Fold" onAction="#handleFold"/>
-    <Button text="View Results" onAction="#showResultsScreen"/>
-  </HBox>
-  <Button text="Back to Connection" onAction="#showConnectionScreen"/>
-</VBox>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.uic.cs342.client.GameController"
+            styleClass="gameplay-root">
+
+  <top>
+    <VBox alignment="TOP_RIGHT" spacing="6">
+      <padding><Insets top="16" right="24" bottom="0" left="24"/></padding>
+      <Label fx:id="connectionPill" styleClass="pill"/>
+      <Label fx:id="serverLabel" styleClass="panel-caption"/>
+    </VBox>
+  </top>
+
+  <center>
+    <VBox spacing="14">
+      <padding><Insets top="10" right="12" bottom="10" left="24"/></padding>
+
+      <VBox styleClass="panel" alignment="CENTER" spacing="8">
+        <Label text="DEALER" styleClass="panel-caption"/>
+        <HBox alignment="CENTER" spacing="16">
+          <ImageView fx:id="dealerCard1" fitWidth="80" preserveRatio="true"/>
+          <ImageView fx:id="dealerCard2" fitWidth="80" preserveRatio="true"/>
+          <ImageView fx:id="dealerCard3" fitWidth="80" preserveRatio="true"/>
+        </HBox>
+      </VBox>
+
+      <VBox fx:id="playerPanel" styleClass="panel" spacing="12" VBox.vgrow="ALWAYS">
+        <Label fx:id="playerTitle" styleClass="player-title"/>
+        <HBox spacing="30" alignment="CENTER_LEFT">
+          <StackPane alignment="CENTER_LEFT" minWidth="300">
+            <HBox fx:id="cardRow" spacing="-30" alignment="CENTER_LEFT">
+              <ImageView fx:id="playerCard1" fitWidth="90" preserveRatio="true" rotate="-8"/>
+              <ImageView fx:id="playerCard2" fitWidth="90" preserveRatio="true"/>
+              <ImageView fx:id="playerCard3" fitWidth="90" preserveRatio="true" rotate="8"/>
+            </HBox>
+            <Label fx:id="cardsHint" text="Cards appear after wagers are accepted."
+                   wrapText="true" maxWidth="220" styleClass="side-text"/>
+          </StackPane>
+          <VBox spacing="8">
+            <VBox fx:id="pairPlusBox" styleClass="field-box" spacing="2">
+              <Label text="Pair Plus" styleClass="panel-caption"/>
+              <HBox alignment="CENTER_LEFT" spacing="4">
+                <Label text="\$" styleClass="side-value-small"/>
+                <TextField fx:id="pairPlusField" text="0" prefWidth="90"
+                           accessibleText="Pair Plus wager in dollars"/>
+              </HBox>
+            </VBox>
+            <VBox fx:id="anteBox" styleClass="field-box" spacing="2">
+              <Label text="Ante" styleClass="panel-caption"/>
+              <HBox alignment="CENTER_LEFT" spacing="4">
+                <Label text="\$" styleClass="side-value-small"/>
+                <TextField fx:id="anteField" text="5" prefWidth="90"
+                           accessibleText="Ante wager in dollars"/>
+              </HBox>
+            </VBox>
+          </VBox>
+        </HBox>
+        <HBox spacing="16" alignment="CENTER_LEFT">
+          <Button fx:id="playButton" text="Play" styleClass="play-button" onAction="#handlePlay"/>
+          <Button fx:id="foldButton" text="Fold" styleClass="dark-button" onAction="#handleFold"/>
+          <Button fx:id="submitButton" text="Submit wager" styleClass="deal-button" onAction="#handleSubmit"/>
+          <Button fx:id="clearButton" text="Clear wager" styleClass="dark-button" onAction="#handleClear"/>
+        </HBox>
+      </VBox>
+    </VBox>
+  </center>
+
+  <right>
+    <VBox styleClass="side-panel" spacing="10" prefWidth="230" minWidth="230">
+      <BorderPane.margin><Insets top="10" right="24" bottom="10" left="12"/></BorderPane.margin>
+      <Label text="GAME STATUS" styleClass="panel-caption"/>
+      <Label fx:id="statusTitle" styleClass="side-title" wrapText="true"/>
+      <Label fx:id="statusPhase" styleClass="side-text" wrapText="true"/>
+      <Label fx:id="statusNext" styleClass="side-text" wrapText="true"/>
+      <Separator/>
+      <Label text="Winnings" styleClass="side-caption"/>
+      <Label fx:id="winningsValue" styleClass="side-value"/>
+      <HBox spacing="24">
+        <VBox>
+          <Label text="Wager" styleClass="side-caption"/>
+          <Label fx:id="wagerValue" styleClass="side-value-small"/>
+        </VBox>
+        <VBox>
+          <Label text="Balance" styleClass="side-caption"/>
+          <Label fx:id="balanceValue" styleClass="side-value-small"/>
+        </VBox>
+      </HBox>
+      <Label text="The server confirms each action." styleClass="side-text" wrapText="true"/>
+      <Region VBox.vgrow="ALWAYS"/>
+      <Button fx:id="reconnectButton" text="Reconnect" styleClass="deal-button" onAction="#handleReconnect"/>
+      <Button fx:id="disconnectButton" text="Disconnect" styleClass="dark-button" onAction="#handleDisconnect"/>
+    </VBox>
+  </right>
+
+  <bottom>
+    <VBox fx:id="messagePanel" styleClass="message-panel" spacing="4">
+      <BorderPane.margin><Insets top="0" right="24" bottom="16" left="24"/></BorderPane.margin>
+      <Label fx:id="messageCaption" text="SERVER MESSAGE" styleClass="panel-caption"/>
+      <Label fx:id="messageText" styleClass="message-text" wrapText="true"/>
+    </VBox>
+  </bottom>
+</BorderPane>

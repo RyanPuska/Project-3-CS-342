@@ -1,14 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<VBox xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="edu.uic.cs342.client.ClientController"
-      alignment="CENTER" spacing="16" styleClass="screen">
-  <Label text="Round Results" styleClass="title"/>
-  <Label text="Player hand, dealer hand, outcome, payouts, and winnings appear here."/>
-  <HBox spacing="12">
-    <Button text="New Round" onAction="#handleNewRound"/>
-    <Button text="Return to Game" onAction="#showGameScreen"/>
-  </HBox>
-  <Button text="Connection Screen" onAction="#showConnectionScreen"/>
-</VBox>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.uic.cs342.client.ResultsController"
+            styleClass="gameplay-root">
+
+  <top>
+    <HBox alignment="CENTER_LEFT">
+      <padding><Insets top="16" right="24" bottom="0" left="24"/></padding>
+      <Label text="Round summary" styleClass="round-title"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <VBox alignment="TOP_RIGHT" spacing="6">
+        <Label fx:id="connectionPill" styleClass="pill"/>
+        <Label fx:id="serverLabel" styleClass="panel-caption"/>
+      </VBox>
+    </HBox>
+  </top>
+
+  <center>
+    <VBox spacing="14">
+      <padding><Insets top="10" right="12" bottom="16" left="24"/></padding>
+
+      <VBox styleClass="panel" alignment="CENTER" spacing="8">
+        <Label fx:id="dealerInfoLabel" styleClass="panel-caption"/>
+        <HBox alignment="CENTER" spacing="16">
+          <ImageView fx:id="dealerCard1" fitWidth="80" preserveRatio="true"/>
+          <ImageView fx:id="dealerCard2" fitWidth="80" preserveRatio="true"/>
+          <ImageView fx:id="dealerCard3" fitWidth="80" preserveRatio="true"/>
+        </HBox>
+      </VBox>
+
+      <VBox styleClass="panel active-player" spacing="8">
+        <Label fx:id="playerTitle" styleClass="player-title"/>
+        <HBox alignment="CENTER" spacing="-30">
+          <ImageView fx:id="playerCard1" fitWidth="90" preserveRatio="true" rotate="-8"/>
+          <ImageView fx:id="playerCard2" fitWidth="90" preserveRatio="true"/>
+          <ImageView fx:id="playerCard3" fitWidth="90" preserveRatio="true" rotate="8"/>
+        </HBox>
+        <Label text="HAND CLASSIFICATION" styleClass="panel-caption"/>
+        <Label fx:id="handLabel" styleClass="hand-title"/>
+      </VBox>
+
+      <VBox styleClass="panel" alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
+        <Label fx:id="headlineLabel" styleClass="result-headline" wrapText="true"/>
+      </VBox>
+    </VBox>
+  </center>
+
+  <right>
+    <VBox spacing="12" prefWidth="230" minWidth="230">
+      <BorderPane.margin><Insets top="10" right="24" bottom="16" left="12"/></BorderPane.margin>
+      <VBox styleClass="side-panel" spacing="8">
+        <Label text="WINNINGS" styleClass="panel-caption"/>
+        <Label fx:id="winningsTotal" styleClass="winnings-big"/>
+        <HBox><Label text="Pair Plus" styleClass="side-text"/><Region HBox.hgrow="ALWAYS"/>
+          <Label fx:id="pairPlusNetLabel" styleClass="side-text"/></HBox>
+        <HBox><Label text="Ante" styleClass="side-text"/><Region HBox.hgrow="ALWAYS"/>
+          <Label fx:id="anteNetLabel" styleClass="side-text"/></HBox>
+        <Separator/>
+        <Label text="Balance" styleClass="side-caption"/>
+        <Label fx:id="balanceValue" styleClass="side-value"/>
+        <Label text="Wager" styleClass="side-caption"/>
+        <Label fx:id="wagerValue" styleClass="side-value-small"/>
+        <Label fx:id="noteLabel" text="Session stays connected between rounds."
+               styleClass="side-text" wrapText="true"/>
+      </VBox>
+      <Button fx:id="newRoundButton" text="New Round" styleClass="deal-button" onAction="#handleNewRound"/>
+      <Button fx:id="disconnectButton" text="Disconnect" styleClass="dark-button" onAction="#handleDisconnect"/>
+    </VBox>
+  </right>
+</BorderPane>

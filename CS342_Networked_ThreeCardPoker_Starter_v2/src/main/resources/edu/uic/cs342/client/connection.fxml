@@ -14,6 +14,7 @@
     <Label text="Player name:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
     <TextField fx:id="playerNameField" promptText="Enter your name" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
   </GridPane>
-  <Button text="Connect" onAction="#handleConnect" styleClass="primary-button"/>
+  <Button fx:id="connectButton" text="Connect" onAction="#handleConnect" styleClass="primary-button"/>
   <Label fx:id="statusLabel" text="Not connected"/>
+  <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" maxWidth="390"/>
 </VBox>
