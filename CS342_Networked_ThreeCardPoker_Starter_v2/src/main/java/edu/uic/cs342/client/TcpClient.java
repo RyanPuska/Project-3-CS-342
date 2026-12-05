@@ -9,6 +9,7 @@ import java.io.IOException;
 public class TcpClient {
     public void connect(String host, int port) throws IOException {
         // TODO: Open a Socket. Call this method from a worker thread, not the FX thread.
+
     }
 
     public void send(String message) throws IOException {
